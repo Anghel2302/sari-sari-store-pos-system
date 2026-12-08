@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ph.freethesis.sarisari'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'ph.freethesis.sarisari'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // One fixed key, so every new build installs over the old one and keeps the records.
+    signingConfigs {
+        release {
+            storeFile file('sarisaristorepos.keystore')
+            storePassword 'sarisaristorepos123'
+            keyAlias 'sarisaristorepos'
+            keyPassword 'sarisaristorepos123'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.release
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
